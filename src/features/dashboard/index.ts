@@ -1,0 +1,9 @@
+// Dashboard Feature - Public API
+export { Dashboard } from './components/Dashboard';
+export { SummaryCards } from './components/SummaryCards';
+export { RecentTransactions } from './components/RecentTransactions';
+export { ExpenseChart } from './components/ExpenseChart';
+export { TrendChart } from './components/TrendChart';
+export { BudgetAlerts } from './components/BudgetAlerts';
+export { useDashboard } from './hooks/useDashboard';
+export * as dashboardService from './services/dashboardService';
