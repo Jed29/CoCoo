@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import logoImg from '@/assets/images/logo.png';
 import { User, Mail, Lock, Eye, EyeOff, Users, Shield, Wallet } from 'lucide-react';
 import { Button, Input } from '@/shared/components';
 import { useAuth } from '../hooks/useAuth';
@@ -54,7 +55,7 @@ export function RegisterForm() {
         <div className={styles.brandContent}>
           <div className={styles.logoImage}>
             <Image
-              src="/logo.png"
+              src={logoImg}
               alt="CoCo Logo"
               width={220}
               height={220}

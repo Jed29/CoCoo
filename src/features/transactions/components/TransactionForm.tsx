@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Calendar, DollarSign, FileText, Tag, Wallet } from 'lucide-react';
+import { Calendar, FileText, Tag, Wallet } from 'lucide-react';
 import { Button, Input, Select, Textarea, Modal } from '@/shared/components';
 import { useTransactions } from '../hooks/useTransactions';
 import { Transaction } from '@/types';
+import expenditureImg from '@/assets/images/expenditure.png';
+import incomeImg from '@/assets/images/income.png';
 import styles from '../styles/Transactions.module.css';
 
 interface TransactionFormProps {
@@ -102,8 +104,9 @@ export function TransactionForm({ isOpen, onClose, editTransaction }: Transactio
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={editTransaction ? 'Edit Transaksi' : 'Tambah Transaksi'}
+      title={editTransaction ? 'Edit Transaksi' : formData.type === 'expense' ? 'Tambah Pengeluaran' : 'Tambah Pemasukan'}
       size="md"
+      headerImage={formData.type === 'expense' ? expenditureImg : incomeImg}
     >
       <form onSubmit={handleSubmit} className={styles.form}>
         {error && <div className={styles.error}>{error}</div>}
@@ -134,7 +137,7 @@ export function TransactionForm({ isOpen, onClose, editTransaction }: Transactio
           placeholder="0"
           value={formData.amount}
           onChange={handleChange}
-          icon={<DollarSign className="w-4 h-4" />}
+          icon={<span className="text-sm font-semibold text-gray-400">Rp</span>}
           required
         />
 

@@ -6,6 +6,8 @@ import { Button, Card, Modal, Input, Select } from '@/shared/components';
 import { useRecurring } from '../hooks/useRecurring';
 import { formatCurrency, formatDate } from '@/shared/utils';
 import { RecurringTransaction } from '@/types';
+import expenditureImg from '@/assets/images/expenditure.png';
+import incomeImg from '@/assets/images/income.png';
 import styles from '../styles/Recurring.module.css';
 
 const frequencyLabels = {
@@ -194,8 +196,9 @@ export function RecurringPage() {
       <Modal
         isOpen={showForm}
         onClose={handleClose}
-        title={editingRecurring ? 'Edit Transaksi Berulang' : 'Tambah Transaksi Berulang'}
+        title={editingRecurring ? 'Edit Transaksi Berulang' : formData.type === 'expense' ? 'Tambah Pengeluaran Berulang' : 'Tambah Pemasukan Berulang'}
         size="md"
+        headerImage={formData.type === 'expense' ? expenditureImg : incomeImg}
       >
         <form onSubmit={handleSubmit} className={styles.form}>
           {/* Type Toggle */}

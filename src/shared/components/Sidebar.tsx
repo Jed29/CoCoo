@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import logoImg from '@/assets/images/logo.png';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -46,7 +47,7 @@ export function Sidebar() {
           {/* Header */}
           <div className={styles.header}>
             <div className={styles.logoContainer}>
-              <Image src="/logo.png" alt="CoCo" width={40} height={40} />
+              <Image src={logoImg} alt="CoCo" width={40} height={40} />
               <span className={styles.logo}>CoCo</span>
             </div>
             <button onClick={toggleSidebar} className={styles.closeBtn}>

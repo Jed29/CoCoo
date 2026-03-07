@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/store/useStore';
 import { Sidebar, Header } from '@/shared/components';
+import DailyQuest from '@/features/daily-quest/components/DailyQuest';
 import { fetchCategories } from '@/features/categories/services/categoryService';
 import { fetchWallets } from '@/features/wallets/services/walletService';
 import { fetchTransactions } from '@/features/transactions/services/transactionService';
@@ -22,10 +23,23 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
     setBudgets,
     setRecurringTransactions,
   } = useStore();
+  const [hydrated, setHydrated] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
   const loadingRef = useRef(false);
 
+  // Tunggu Zustand selesai rehydrasi dari localStorage sebelum cek auth
   useEffect(() => {
+    if (useStore.persist.hasHydrated()) {
+      setHydrated(true);
+    } else {
+      const unsub = useStore.persist.onFinishHydration(() => setHydrated(true));
+      return () => unsub();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+
     if (!isAuthenticated) {
       router.push('/login');
       return;
@@ -54,9 +68,9 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
     } else {
       setDataLoaded(true);
     }
-  }, [isAuthenticated, router, dataLoaded, categories.length, setCategories, setWallets, setTransactions, setBudgets, setRecurringTransactions]);
+  }, [hydrated, isAuthenticated, router, dataLoaded, categories.length, setCategories, setWallets, setTransactions, setBudgets, setRecurringTransactions]);
 
-  if (!isAuthenticated) {
+  if (!hydrated || !isAuthenticated) {
     return (
       <div className={styles.loading}>
         <div className={styles.spinner}></div>
@@ -74,6 +88,7 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
           {children}
         </main>
       </div>
+      <DailyQuest />
     </div>
   );
 }

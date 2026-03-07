@@ -9,7 +9,7 @@ import styles from '../styles/Transactions.module.css';
 export function TransactionFilters() {
   const {
     transactions,
-    allTransactions,
+    totalCount,
     categories,
     wallets,
     filters,
@@ -147,7 +147,7 @@ export function TransactionFilters() {
 
       {/* Results count */}
       <div className={styles.resultsCount}>
-        Menampilkan {transactions.length} dari {allTransactions.length} transaksi
+        Menampilkan {transactions.length} dari {totalCount} transaksi
       </div>
     </div>
   );

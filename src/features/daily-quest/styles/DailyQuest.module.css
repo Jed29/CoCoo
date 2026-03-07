@@ -1,0 +1,427 @@
+/* ─── FAB ────────────────────────────────────────────────────────────────── */
+
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.fab:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+  transform: scale(1.06);
+}
+
+.fabCompleted {
+  background: #ecfdf5;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+}
+
+.pizzaIcon {
+  display: block;
+  animation: spin 7s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #10b981;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 6px;
+  min-width: 20px;
+  text-align: center;
+  line-height: 1.4;
+  border: 2px solid #fff;
+}
+
+/* ─── Overlay ────────────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+/* ─── Panel ──────────────────────────────────────────────────────────────── */
+
+.panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 4rem);
+  background: #f9fafb;
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  z-index: 102;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: popIn 0.22s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ─── Banner ─────────────────────────────────────────────────────────────── */
+
+.bannerWrapper {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.65) 100%);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  z-index: 1;
+}
+
+.closeBtn:hover {
+  background: rgba(0,0,0,0.65);
+}
+
+.bannerContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+}
+
+.bannerTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+.bannerSub {
+  font-size: 0.8rem;
+  opacity: 0.88;
+  margin: 0;
+}
+
+/* ─── Body ───────────────────────────────────────────────────────────────── */
+
+.body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ─── State Boxes ────────────────────────────────────────────────────────── */
+
+.stateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid #e5e7eb;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: rotate 0.8s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #ef4444;
+  font-weight: 500;
+  margin: 0;
+}
+
+.retryBtn {
+  background: #10b981;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emptyText {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* ─── Quest Block ────────────────────────────────────────────────────────── */
+
+.questBlock {
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 1.1rem;
+  overflow: hidden;
+}
+
+.questHeader {
+  padding: 0.875rem 1.25rem 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.questTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.questTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+}
+
+.recurringTag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #3b82f6;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  white-space: nowrap;
+}
+
+.questMeta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+/* ─── Overall Progress ───────────────────────────────────────────────────── */
+
+.overallProgress {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.overallInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.overallLabel {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.overallCount {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.progressBar {
+  height: 5px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* ─── Item List ──────────────────────────────────────────────────────────── */
+
+.itemList {
+  padding: 0.5rem 0;
+}
+
+/* ─── Item Card ──────────────────────────────────────────────────────────── */
+
+.itemCard {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid #f9fafb;
+  transition: background 0.15s;
+}
+
+.itemCard:last-child {
+  border-bottom: none;
+}
+
+.itemCard:hover {
+  background: #fafafa;
+}
+
+.itemDone {
+  background: #f0fdf4;
+}
+
+.itemDone:hover {
+  background: #ecfdf5;
+}
+
+.itemHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.itemIcon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.15rem;
+}
+
+.itemDone .itemName {
+  color: #059669;
+}
+
+.itemDesc {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.doneTag {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ─── Item Progress Bar ──────────────────────────────────────────────────── */
+
+.itemBarWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.itemBar {
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.itemFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.fillNormal  { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.fillDone    { background: linear-gradient(90deg, #10b981, #34d399); }
+.fillWarning { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+.itemStats {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.itemTarget {
+  color: #d1d5db;
+  font-weight: 400;
+}
+
+/* ─── All Done ───────────────────────────────────────────────────────────── */
+
+.allDone {
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  font-size: 0.9rem;
+  color: #065f46;
+  font-weight: 700;
+  text-align: center;
+}

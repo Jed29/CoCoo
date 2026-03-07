@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import logoImg from '@/assets/images/logo.png';
 import { Mail, Lock, Eye, EyeOff, PieChart, TrendingUp, Wallet } from 'lucide-react';
 import { Button, Input } from '@/shared/components';
 import { useAuth } from '../hooks/useAuth';
@@ -82,11 +83,7 @@ export function LoginForm() {
             </Button>
           </form>
 
-          <div className={styles.demo}>
-            <p className={styles.demoTitle}>Demo Account:</p>
-            <p>Email: suami@keluarga.com</p>
-            <p>Password: password123</p>
-          </div>
+
         </div>
       </div>
 
@@ -95,7 +92,7 @@ export function LoginForm() {
         <div className={styles.brandContent}>
           <div className={styles.logoImage}>
             <Image
-              src="/logo.png"
+              src={logoImg}
               alt="CoCo Logo"
               width={220}
               height={220}

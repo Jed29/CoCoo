@@ -19,7 +19,7 @@ interface TransactionListProps {
 }
 
 export function TransactionList({ onEdit }: TransactionListProps) {
-  const { transactions, removeTransaction, getCategoryById, getWalletById } = useTransactions();
+  const { transactions, removeTransaction } = useTransactions();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
 
   const handleDelete = async (id: string) => {
@@ -62,8 +62,8 @@ export function TransactionList({ onEdit }: TransactionListProps) {
           </div>
           <Card padding="none">
             {txs.map((transaction, index) => {
-              const category = getCategoryById(transaction.categoryId);
-              const wallet = getWalletById(transaction.walletId);
+              const category = transaction.category;
+              const wallet = transaction.wallet;
               const isIncome = transaction.type === 'income';
 
               return (

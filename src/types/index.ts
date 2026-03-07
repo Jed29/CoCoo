@@ -46,6 +46,8 @@ export interface Transaction {
   createdBy: string;
   createdAt: Date;
   updatedAt: Date;
+  category?: { id: string; name: string; icon: string; color: string };
+  wallet?: { id: string; name: string; icon: string; color: string };
 }
 
 export interface Budget {
